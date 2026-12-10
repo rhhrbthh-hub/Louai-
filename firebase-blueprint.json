@@ -1,0 +1,230 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User wellness profile, daily hydration progress, and cumulative focus minutes",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name"
+        },
+        "dailyWaterCups": {
+          "type": "integer",
+          "description": "Number of water cups consumed today (0-20)"
+        },
+        "waterGoalCups": {
+          "type": "integer",
+          "description": "Daily target water cups (1-20)"
+        },
+        "lastWaterDate": {
+          "type": "string",
+          "description": "ISO date YYYY-MM-DD for daily water counter reset"
+        },
+        "totalFocusMinutes": {
+          "type": "integer",
+          "description": "Total completed study focus minutes"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "dailyWaterCups",
+        "waterGoalCups",
+        "lastWaterDate",
+        "totalFocusMinutes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Habit": {
+      "title": "Habit",
+      "description": "Daily self-development, mental, physical, or study habit",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Habit title (1-100 chars)"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["SELF_DEV", "MENTAL", "PHYSICAL", "STUDY"],
+          "description": "Wellness and growth pillar"
+        },
+        "targetNote": {
+          "type": "string",
+          "description": "Optional target note or reminder (max 120 chars)"
+        },
+        "streak": {
+          "type": "integer",
+          "description": "Consecutive completion streak"
+        },
+        "lastCompletedDate": {
+          "type": "string",
+          "description": "Last completion ISO date YYYY-MM-DD or empty"
+        },
+        "archived": {
+          "type": "boolean",
+          "description": "Whether the habit is archived"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": [
+        "title",
+        "category",
+        "streak",
+        "lastCompletedDate",
+        "archived",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "JournalEntry": {
+      "title": "JournalEntry",
+      "description": "Daily mental health check-in, mood, sleep, and gratitude reflection",
+      "type": "object",
+      "properties": {
+        "mood": {
+          "type": "string",
+          "enum": ["CALM", "HAPPY", "ENERGETIC", "TIRED", "STRESSED"],
+          "description": "Current mood state"
+        },
+        "note": {
+          "type": "string",
+          "description": "Reflection note (1-600 chars)"
+        },
+        "gratitude": {
+          "type": "string",
+          "description": "Optional gratitude note (max 300 chars)"
+        },
+        "sleepHours": {
+          "type": "integer",
+          "description": "Hours of sleep (0-24)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": [
+        "mood",
+        "note",
+        "sleepHours",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudySession": {
+      "title": "StudySession",
+      "description": "Completed study and focus session log",
+      "type": "object",
+      "properties": {
+        "subject": {
+          "type": "string",
+          "description": "Study topic or subject (1-100 chars)"
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "description": "Focused duration in minutes (1-240)"
+        },
+        "technique": {
+          "type": "string",
+          "enum": ["POMODORO", "DEEP_WORK", "ACTIVE_RECALL", "REVIEW"],
+          "description": "Study method used"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Completion timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": [
+        "subject",
+        "durationMinutes",
+        "technique",
+        "createdAt"
+      ]
+    },
+    "TipUserState": {
+      "title": "TipUserState",
+      "description": "User bookmark and completion state for daily curated tips",
+      "type": "object",
+      "properties": {
+        "tipId": {
+          "type": "string",
+          "description": "Curated tip identifier"
+        },
+        "bookmarked": {
+          "type": "boolean",
+          "description": "Whether the tip is saved by user"
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the user marked the tip as applied"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": [
+        "tipId",
+        "bookmarked",
+        "completed",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user wellness profile and daily hydration/focus counters"
+    },
+    "/users/{userId}/habits/{habitId}": {
+      "schema": { "$ref": "#/entities/Habit" },
+      "description": "User personal growth, mental, physical, and study habits"
+    },
+    "/users/{userId}/journalEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/JournalEntry" },
+      "description": "User daily mental health reflections and gratitude logs"
+    },
+    "/users/{userId}/studySessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/StudySession" },
+      "description": "User completed focus and study sessions"
+    },
+    "/users/{userId}/tipStates/{tipId}": {
+      "schema": { "$ref": "#/entities/TipUserState" },
+      "description": "User saved and applied states for daily tips"
+    }
+  }
+}

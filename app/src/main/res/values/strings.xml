@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">MHB</string>
+    <string name="tagline">رفيقك اليومي للتطوير الذاتي، الصحة النفسية والجسدية، والدراسة المركزة</string>
+    <string name="sign_in_google">تسجيل الدخول عبر Google</string>
+    <string name="sign_out">تسجيل الخروج</string>
+    <string name="nav_today">اليوم</string>
+    <string name="nav_habits">العادات</string>
+    <string name="nav_focus">التركيز والهدوء</string>
+    <string name="nav_tips">النصائح</string>
+    <string name="cd_app_hero">لوحة التطوير والنمو الصباحية</string>
+    <string name="cd_mental_calm">رسم توضيحي للهدوء والصحة النفسية</string>
+    <string name="cd_physical_vitality">رسم توضيحي للحيوية والصحة الجسدية</string>
+    <string name="cd_study_focus">رسم توضيحي للدراسة والتركيز</string>
+    <string name="cd_profile">الملف الشخصي والإحصائيات</string>
+    <string name="cd_add_habit">إضافة عادة جديدة</string>
+    <string name="cd_add_water">إضافة كوب ماء</string>
+    <string name="cd_remove_water">إنقاص كوب ماء</string>
+    <string name="cd_bookmark_tip">حفظ النصيحة</string>
+    <string name="cd_complete_tip">تحديد النصيحة كمطبّقة</string>
+    <string name="cd_delete_item">حذف</string>
+</resources>

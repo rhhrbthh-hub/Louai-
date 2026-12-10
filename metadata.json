@@ -1,0 +1,6 @@
+{
+  "name": "MHB",
+  "description": "تطبيق MHB للتطوير من النفس وتقديم نصائح يومية للصحة النفسية والجسدية والدراسة",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
